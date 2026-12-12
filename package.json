@@ -1,0 +1,23 @@
+{
+	"name": "hwpviewer",
+	"version": "0.2.0",
+	"private": true,
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"scripts": {
+		"build:studio": "sh scripts/build-studio.sh",
+		"build": "node build.mjs",
+		"package": "npm run build:studio && npm run build && sh scripts/package.sh"
+	},
+	"dependencies": {
+		"@nextcloud/auth": "2.6.0",
+		"@nextcloud/initial-state": "3.0.0",
+		"@nextcloud/router": "3.2.0",
+		"@nextcloud/sharing": "0.4.0",
+		"@rhwp/core": "0.9.2",
+		"@rhwp/editor": "0.9.2"
+	},
+	"devDependencies": {
+		"esbuild": "0.28.2"
+	}
+}
