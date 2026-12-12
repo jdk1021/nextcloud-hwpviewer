@@ -1,31 +1,48 @@
 # HWP Viewer for Nextcloud
 
-Nextcloud에서 한글 문서(.hwp / .hwpx)를 보고 편집하는 앱입니다. Nextcloud 34, 35.
+**English** | [한국어](README.ko.md)
 
-- 렌더링은 브라우저에서 [rhwp](https://github.com/edwardkim/rhwp)(MIT, WebAssembly)로 처리합니다. 문서 서버가 필요 없습니다.
-- 편집은 [rhwp-studio](https://github.com/edwardkim/rhwp/tree/main/rhwp-studio)를 앱에 포함해 처리합니다. 기본은 사본 저장이며, 원본은 확인 후에만 덮어씁니다.
-- 공개 공유 링크에서는 열람만 됩니다.
-- 편집기는 임시 저장을 끈 임베드 모드로 실행하며, 외부 연결을 CSP로 차단합니다.
-- 암호 문서는 지원하지 않으며, 원본 편집기와 배치가 다를 수 있습니다.
+View and edit Hangul word processor documents (`.hwp` / `.hwpx`) in Nextcloud 34 and 35.
 
-## 빌드
+## Screenshots
+
+| Viewer | Editor |
+|---|---|
+| ![Viewer](screenshots/viewer-en.png) | ![Editor](screenshots/editor-en.png) |
+
+## Features
+
+- Open documents from Files or a public share link. Rendering happens in your browser with [rhwp](https://github.com/edwardkim/rhwp) (MIT, WebAssembly), so no document server is needed.
+- Edit in a new tab with [rhwp-studio](https://github.com/edwardkim/rhwp/tree/main/rhwp-studio), which is shipped with the app.
+- Saving creates a copy by default. The original is only overwritten after you confirm it.
+- Public share links are view only.
+- The editor runs in its embed mode, without draft autosave, and a content security policy blocks external connections.
+
+## Limitations
+
+- Layout may differ from the original word processor, and converting a document while saving can change its formatting.
+- Password protected documents are not supported.
+- Fonts that are not bundled and not installed on your device are replaced with similar ones.
+- Other apps that open hwp/hwpx (ONLYOFFICE, Euro-Office, …) may compete for the default action.
+
+## Build
+
+Requires Node.js and git.
 
 ```bash
 npm ci
-npm run package   # 편집기 빌드(git 필요) 후 build/hwpviewer.tar.gz 생성
+npm run package   # builds the editor, then build/hwpviewer.tar.gz
 ```
 
-## 설치
+## Install
 
-`build/hwpviewer`를 Nextcloud의 `custom_apps/`에 복사한 뒤 `occ app:enable hwpviewer`를 실행합니다.
-파일 아이콘 매핑을 갱신하려면 `occ maintenance:mimetype:update-js`를 실행합니다.
+Copy `build/hwpviewer` into the `custom_apps/` folder of Nextcloud and run `occ app:enable hwpviewer`.
+Run `occ maintenance:mimetype:update-js` to refresh the file icons.
 
-hwp/hwpx를 여는 다른 앱(ONLYOFFICE, Euro-Office 등)이 있으면 기본 열기 앱이 겹칠 수 있습니다.
+## Notice
 
-## 고지
+This product was developed with reference to the HWP file format documents published by Hancom Inc. It is not affiliated with Hancom.
 
-본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. 한글과컴퓨터와 무관한 프로젝트입니다.
+## License
 
-## 라이선스
-
-AGPL-3.0-or-later. 렌더링 엔진의 라이선스는 배포본의 `third-party/`에 있습니다.
+AGPL-3.0-or-later. Licenses of the engine and fonts are included in the release archive (`third-party/`, `studio/fonts/licenses/`).

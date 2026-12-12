@@ -125,6 +125,7 @@ async function start() {
 
 		const studio = new URL(generateFilePath('hwpviewer', 'studio', 'index.html'), window.location.origin)
 		studio.searchParams.set('chrome', 'embed')
+		studio.searchParams.set('lang', document.documentElement.lang.startsWith('ko') ? 'ko' : 'en')
 		editor = await createEditor(body, { studioUrl: studio.href, requestTimeoutMs: 120000 })
 		await editor.loadFile(bytes, file.name)
 

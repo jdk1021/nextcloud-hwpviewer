@@ -8,7 +8,6 @@ OC.L10N.register(
  "Zoom in": "확대",
  "Fit": "맞춤",
  "Fit to width": "너비에 맞춤",
- "{count} pages": "총 {count}쪽",
  "Edit": "편집",
  "Edit in a new tab": "새 탭에서 편집",
  "Loading …": "불러오는 중 …",
@@ -25,6 +24,9 @@ OC.L10N.register(
  "Saved: {name}": "저장했습니다: {name}",
  "Not saved: the file was changed elsewhere": "다른 곳에서 파일이 변경되어 저장하지 않았습니다",
  "Saving failed: {message}": "저장하지 못했습니다: {message}",
- "Password protected documents cannot be saved here": "암호 문서는 여기에서 저장할 수 없습니다"
+ "Password protected documents cannot be saved here": "암호 문서는 여기에서 저장할 수 없습니다",
+ "_%n page_::_%n pages_": [
+  "총 %n쪽"
+ ]
 },
 "nplurals=1; plural=0;");

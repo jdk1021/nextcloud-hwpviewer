@@ -141,7 +141,7 @@ export default {
 				button('−', tr('Zoom out'), () => this.changeZoom(-1)),
 				button(this.zoom ? `${Math.round(this.zoom * 100)}%` : tr('Fit'), tr('Fit to width'), () => { this.zoom = null }),
 				button('+', tr('Zoom in'), () => this.changeZoom(1)),
-				h('span', { class: 'hwpviewer__count' }, tr('{count} pages', { count: this.pages.length })),
+				h('span', { class: 'hwpviewer__count' }, window.n('hwpviewer', '%n page', '%n pages', this.pages.length)),
 				// Editing needs an account: it is not offered on public share links.
 				this.fileid && getCurrentUser() && !isPublicShare()
 					? button(tr('Edit'), tr('Edit in a new tab'), () => this.openEditor())
